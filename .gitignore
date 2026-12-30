@@ -1,0 +1,15 @@
+/carbonmarket
+*.exe
+*.out
+*.test
+*.dll
+*.app
+
+/results/
+
+.vscode/
+.idea/
+
+.DS_Store
+
+.env

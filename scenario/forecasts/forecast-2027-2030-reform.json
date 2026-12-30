@@ -1,0 +1,176 @@
+{
+  "name": "forecast-2027-2030-reform",
+  "seed": 1,
+  "nbYears": 4,
+  "turnsPerYear": 50,
+  "initialPrice": 81.81,
+  "penaltyPerTon": 100,
+  "industrials": [
+    {
+      "count": 15,
+      "sector": "power",
+      "production": 1267.97,
+      "benchmark": 0.015,
+      "intensity": 0.3,
+      "abatementCost": 80,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1.0,
+      "minUrgency": 0.00285,
+      "maxUrgency": 0.003,
+      "sellShare": 0.1,
+      "initialCash": 192417,
+      "initialAllowances": 251,
+      "costGrowth": 0.15,
+      "minIntensity": 0.15
+    },
+    {
+      "count": 3,
+      "sector": "cement",
+      "production": 456.889,
+      "benchmark": 0.628,
+      "intensity": 0.8,
+      "abatementCost": 110,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1.0,
+      "minUrgency": 0.00285,
+      "maxUrgency": 0.003,
+      "sellShare": 0.1,
+      "initialCash": 184890,
+      "initialAllowances": 241,
+      "costGrowth": 0.15,
+      "minIntensity": 0.4
+    },
+    {
+      "count": 3,
+      "sector": "steel",
+      "production": 206.207,
+      "benchmark": 1.256,
+      "intensity": 1.6,
+      "abatementCost": 100,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1.0,
+      "minUrgency": 0.00285,
+      "maxUrgency": 0.003,
+      "sellShare": 0.1,
+      "initialCash": 166893,
+      "initialAllowances": 218,
+      "costGrowth": 0.15,
+      "minIntensity": 0.8
+    },
+    {
+      "count": 3,
+      "sector": "refinery",
+      "production": 1121.334,
+      "benchmark": 0.3,
+      "intensity": 0.3,
+      "abatementCost": 85,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1.0,
+      "minUrgency": 0.00285,
+      "maxUrgency": 0.003,
+      "sellShare": 0.1,
+      "initialCash": 170163,
+      "initialAllowances": 222,
+      "costGrowth": 0.15,
+      "minIntensity": 0.15
+    },
+    {
+      "count": 2,
+      "sector": "chemicals",
+      "production": 325.079,
+      "benchmark": 1.0,
+      "intensity": 1.0,
+      "abatementCost": 90,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1.0,
+      "minUrgency": 0.00285,
+      "maxUrgency": 0.003,
+      "sellShare": 0.1,
+      "initialCash": 164439,
+      "initialAllowances": 215,
+      "costGrowth": 0.15,
+      "minIntensity": 0.5
+    },
+    {
+      "count": 1,
+      "sector": "glass",
+      "production": 630.75,
+      "benchmark": 0.6,
+      "intensity": 0.6,
+      "abatementCost": 75,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1.0,
+      "minUrgency": 0.00285,
+      "maxUrgency": 0.003,
+      "sellShare": 0.1,
+      "initialCash": 191436,
+      "initialAllowances": 249,
+      "costGrowth": 0.15,
+      "minIntensity": 0.3
+    }
+  ],
+  "nbRandomTraders": 10,
+  "nbTrendFollowers": 43,
+  "nbMarketMakers": 23,
+  "randomTrader": {
+    "maxPriceDeviation": 0.02,
+    "maxQuantity": 5,
+    "initialCash": 20000,
+    "initialAllowances": 9
+  },
+  "trendFollower": {
+    "window": 8,
+    "priceOffset": 0.01,
+    "quantity": 1,
+    "initialCash": 20000,
+    "initialAllowances": 19
+  },
+  "marketMaker": {
+    "baseSpread": 0.005,
+    "targetStock": 100,
+    "quantity": 10,
+    "initialCash": 100000,
+    "initialAllowances": 81
+  },
+  "cap": {
+    "trajectory": "linear",
+    "initialCap": 11560,
+    "reductionRate": 0.0599,
+    "freeAllocationShare": 0.43
+  },
+  "auctions": {
+    "mode": "computed",
+    "interval": 1
+  },
+  "msr": {
+    "upperThreshold": 8330,
+    "lowerThreshold": 4000,
+    "withdrawalRate": 0.12,
+    "reinjectionAmount": 1000,
+    "initialReserve": 4000
+  },
+  "shock": {
+    "start": 0,
+    "end": 0,
+    "magnitude": 0
+  },
+  "testedRules": {
+    "feeRate": 0
+  },
+  "realData": {
+    "priceFile": "data/eua_prices.csv",
+    "startDate": "2027-01-04"
+  }
+}

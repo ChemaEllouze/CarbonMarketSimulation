@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0b">
+  <title>Comparison · carbonAgents</title>
+  <link rel="icon" href="assets/carbonagents-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/carbonagents-icon-180.png">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="comparison.css">
+</head>
+<body>
+  <div class="app comparison-page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="carbonAgents, back to the dashboard">
+        <img src="assets/logo.svg" alt="" width="190" height="48">
+      </a>
+      <span class="brand-tag">COMPARISON</span>
+      <nav class="page-nav" aria-label="Page sections">
+        <a href="#episodes">Real episodes</a>
+        <a href="#simulations">My simulations</a>
+        <a class="back-link" href="./">← Dashboard</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Compare simulations</h1>
+      <p class="lead">The five real episodes replayed by the model, then the prices of your own simulations.</p>
+
+      <section id="episodes" aria-labelledby="episodes-title">
+        <h2 id="episodes-title">Real episodes</h2>
+        <p class="note" id="episodes-status" role="status">Computing the episodes…</p>
+        <p class="note">Dashed line: the control, the same market without the event of the episode (no crisis, no MSR…). If the simulated price follows the real one while the control drifts away, that event does explain the price.</p>
+        <div class="episode-grid" id="episode-grid"></div>
+      </section>
+
+      <section class="surface question" id="simulations" aria-labelledby="runs-title">
+        <h2 id="runs-title">My simulations</h2>
+        <p class="note">Pick 2 to 4 finished simulations to plot their prices on one chart. The most recent are at the top.</p>
+        <div class="runs-layout">
+          <div>
+            <input id="run-filter" type="search" placeholder="Filter by name or date" aria-label="Filter simulations">
+            <ul id="run-list"></ul>
+          </div>
+          <div>
+            <p id="runs-status" role="status"></p>
+            <ul class="legend" id="runs-legend"></ul>
+            <div class="chart" id="runs-chart"></div>
+            <div class="table-scroll"><table id="runs-table"></table></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="js/comparison.js"></script>
+</body>
+</html>

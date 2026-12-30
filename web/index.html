@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0b">
+  <title>carbonAgents · European carbon market</title>
+  <link rel="preload" href="fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/carbonagents-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/carbonagents-icon-180.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#dashboard-view" aria-label="carbonAgents, home">
+        <img src="assets/logo.svg" alt="" width="190" height="48">
+      </a>
+      <label class="search">
+        <img src="assets/icon-search.svg" alt="" width="16" height="16">
+        <input id="agent-search" type="search" placeholder="Search an agent or indicator…" aria-label="Search an agent or an indicator" aria-keyshortcuts="Control+K Meta+K">
+        <kbd id="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+      </label>
+      <span class="header-spacer"></span>
+      <a class="header-chip header-link" href="comparison.html" target="_blank" rel="noopener" title="Opens the simulation comparison in a new tab">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.500 6 8l3 3 5-8M9.500 3H14v4.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Compare<span class="visually-hidden"> simulations (new tab)</span>
+      </a>
+      <span class="header-chip" id="scenario-chip" title="Loaded scenario">Scenario —</span>
+      <span class="header-chip" id="turn-chip">Turn —</span>
+      <span class="live-status paused" id="live-status" aria-label="Simulation status: waiting">WAITING</span>
+      <span class="topbar-progress" role="progressbar" aria-label="Simulation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+    </header>
+
+    <main id="main-content">
+      <section id="dashboard-view" class="dashboard" aria-labelledby="dashboard-title">
+        <h1 id="dashboard-title" class="visually-hidden">European carbon market terminal</h1>
+        <p class="visually-hidden">Multi-agent simulation · data received from the server every turn</p>
+
+        <section class="kpi-grid" aria-label="Key indicators">
+          <article class="surface kpi" data-kpi="fundamentalGap" aria-label="Gap to the fundamental value">
+            <div class="kpi-text">
+              <div class="kpi-label">GAP TO FV</div>
+              <div class="kpi-value">—</div>
+              <div class="kpi-note">(P − FV) / FV</div>
+            </div>
+            <div class="kpi-spark"></div>
+          </article>
+          <article class="surface kpi" data-kpi="volatility" aria-label="Volatility over 20 turns">
+            <div class="kpi-text">
+              <div class="kpi-label">VOLATILITY 20T</div>
+              <div class="kpi-value">—</div>
+              <div class="kpi-note">Standard deviation of returns</div>
+            </div>
+            <div class="kpi-spark"></div>
+          </article>
+          <article class="surface kpi" data-kpi="volume" aria-label="Volume traded this turn">
+            <div class="kpi-text">
+              <div class="kpi-label">VOLUME</div>
+              <div class="kpi-value">—</div>
+              <div class="kpi-note">Allowances traded this turn</div>
+            </div>
+            <div class="kpi-spark"></div>
+          </article>
+          <article class="surface kpi" data-kpi="averageSpread" aria-label="Average spread over 20 turns">
+            <div class="kpi-text">
+              <div class="kpi-label">AVERAGE SPREAD</div>
+              <div class="kpi-value">—</div>
+              <div class="kpi-note">Ask − bid, 20 turns</div>
+            </div>
+            <div class="kpi-spark"></div>
+          </article>
+          <article class="surface kpi" data-kpi="drawdown" aria-label="Largest fall from the peak">
+            <div class="kpi-text">
+              <div class="kpi-label">MAX DRAWDOWN</div>
+              <div class="kpi-value">—</div>
+              <div class="kpi-note">Peak → trough</div>
+            </div>
+            <div class="kpi-spark"></div>
+          </article>
+          <article class="surface kpi" data-kpi="circulatingAllowances" aria-label="Allowances in circulation">
+            <div class="kpi-text">
+              <div class="kpi-label">CIRCULATION</div>
+              <div class="kpi-value">—</div>
+              <div class="kpi-note">Allowances held by agents</div>
+            </div>
+            <div class="kpi-spark"></div>
+          </article>
+          <article class="surface kpi" data-kpi="msrReserve" aria-label="Market Stability Reserve">
+            <div class="kpi-text">
+              <div class="kpi-label">MSR RESERVE</div>
+              <div class="kpi-value">—</div>
+              <div class="kpi-note">Allowances taken off the market</div>
+            </div>
+            <div class="kpi-spark"></div>
+          </article>
+        </section>
+
+        <div class="market-grid">
+          <section class="surface price-card" aria-labelledby="price-title">
+          <h2 id="price-title" class="visually-hidden">EUA allowance price</h2>
+          <div class="price-head">
+            <div class="quote">
+              <div class="quote-symbol">
+                <span class="eu-badge" aria-hidden="true">EU</span>
+                <strong>EUA</strong>
+                <span>· European allowance · Simulated secondary market</span>
+              </div>
+              <div class="quote-row">
+                <p class="quote-price" aria-live="off"><span class="price-whole" id="current-price-whole">—</span><span class="price-fraction" id="current-price-fraction"></span><span class="price-unit">€/t</span></p>
+                <div class="quote-change">
+                  <span class="change-badge" id="price-change">—</span>
+                  <span class="change-caption">over 20 turns</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-stats" role="group" aria-label="Price statistics">
+              <div class="hero-stat green"><span>YEAR HIGH</span><strong id="annual-high">—</strong></div>
+              <div class="hero-stat red"><span>YEAR LOW</span><strong id="annual-low">—</strong></div>
+              <div class="hero-stat amber"><span>FUNDAMENTAL VALUE</span><strong id="fundamental-price">—</strong></div>
+              <div class="hero-stat"><span>ALLOWANCES TRADED</span><strong id="turn-volume">—</strong></div>
+            </div>
+          </div>
+          <div class="chart-tools">
+            <div class="chart-legend" role="list" aria-label="Chart legend">
+              <span class="legend-key" role="listitem"><img src="assets/legend-candle.svg" alt="" width="10" height="10">Candle = 5 turns</span>
+              <span class="legend-key" role="listitem"><img src="assets/legend-fundamental.svg" alt="" width="16" height="4">Fundamental value</span>
+              <span class="legend-key" role="listitem"><img src="assets/legend-moving-average.svg" alt="" width="16" height="4">Moving average 25T</span>
+              <span class="legend-key" role="listitem"><img src="assets/legend-bubble.svg" alt="" width="10" height="10">Bubble zone</span>
+              <span role="listitem"><button class="legend-key real-toggle" id="real-toggle" type="button" aria-pressed="true" title="Show or hide the real price" hidden><i aria-hidden="true"></i>Real price</button></span>
+            </div>
+            <div class="chart-zoom" role="group" aria-label="Chart zoom">
+              <span class="chart-range" aria-live="off"></span>
+              <button class="chart-live" type="button" hidden>Back to live</button>
+              <button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out (scroll down)" disabled>−</button>
+              <button type="button" data-zoom="in" aria-label="Zoom in" title="Zoom in (scroll up)" disabled>+</button>
+              <button type="button" data-zoom="all" title="Show the whole simulation (double-click)" disabled>All</button>
+              <button class="chart-expand" type="button" aria-label="Expand the chart" aria-pressed="false" title="Expand the chart">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 2H12v3.5M5.5 12H2V8.5M12 2 8 6M2 12l4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="segmented" role="group" aria-label="Chart display mode">
+              <button type="button" class="active" data-chart-mode="candles" aria-label="Show as candles" aria-pressed="true">Candles</button>
+              <button type="button" data-chart-mode="line" aria-label="Show as a line" aria-pressed="false">Line</button>
+            </div>
+          </div>
+          <p class="real-comparison" id="real-comparison" aria-label="Comparison with the real price" hidden></p>
+          <div class="chart-box" tabindex="0" role="group" aria-label="Price chart: plus and minus to zoom, arrows to move, 0 to show everything">
+            <svg
+              class="chart-mode-candles"
+              viewBox="0 0 1128 470"
+              role="img"
+              aria-labelledby="price-chart-title price-chart-description"
+            >
+              <title id="price-chart-title">EUA allowance price chart</title>
+              <desc id="price-chart-description">Allowance price at each turn of the current simulation, as 5-turn candles or a line, with the fundamental value, the 25-turn moving average, the real price on the same date when known, and the volume traded.</desc>
+            </svg>
+          </div>
+          <p class="what-happens" aria-live="polite"><strong>What is happening?</strong> <span id="what-happens">Waiting for the first turn.</span></p>
+        </section>
+          <section class="surface order-card" aria-labelledby="book-title">
+            <div class="card-title">
+              <h2 id="book-title">Order book</h2>
+              <span class="card-meta">Best 18 levels on each side</span>
+            </div>
+            <div class="book"></div>
+          </section>
+        </div>
+        
+        <div class="activity-grid">
+          <section class="surface transactions" aria-labelledby="transactions-title">
+            <div class="card-title">
+              <h2 id="transactions-title">Live trades</h2>
+              <span class="card-meta" id="transactions-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="trades">
+                <colgroup><col class="trade-turn-col"><col><col class="trade-price-col"><col class="trade-quantity-col"></colgroup>
+                <thead>
+                  <tr><th scope="col">TURN</th><th scope="col">BUYER → SELLER</th><th scope="col">PRICE</th><th scope="col">QTY</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="surface feed-panel" aria-labelledby="feed-title">
+            <div class="card-title">
+              <h2 id="feed-title">Regulator feed</h2>
+              <div class="feed-filter" role="group" aria-label="Events shown">
+                <button type="button" data-filter="major" aria-pressed="false">Major</button>
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+              </div>
+            </div>
+            <div class="feed" data-filter="all"></div>
+          </section>
+        </div>
+        
+        <div class="agents-grid">
+          <section class="surface heatmap" aria-labelledby="agents-title">
+            <div class="card-title">
+              <h2 id="agents-title">Agent heat map</h2>
+              <span class="card-meta" id="agents-count">Gain or loss %</span>
+            </div>
+            <div class="heatmap-body"></div>
+            <p class="card-note">One tile per agent: green if it got richer since turn 1, red if it lost. Hover over a tile for details.</p>
+          </section>
+          <section class="surface wealth-panel" aria-labelledby="wealth-title">
+          <div class="card-title">
+            <h2 id="wealth-title">Who wins, who loses</h2>
+          </div>
+          <div class="wealth-body"></div>
+          <p class="card-note">Cash + allowances held × price, by agent type, since turn 1. The model leaves out product sales, so an industrial that buys allowances looks like it is losing money.</p>
+        </section>
+        </div>
+
+        
+      </section>
+    </main>
+
+    <div class="market-alert" role="alert" hidden><strong></strong><span></span></div>
+
+    <section class="control-dock" aria-label="Simulation controls">
+      <button class="dock-play" type="button" disabled aria-label="Start the simulation">
+        <svg class="icon-play" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.67 4.94v10.12c0 .65.71 1.05 1.27.71l8.1-5.06a.83.83 0 0 0 0-1.42l-8.1-5.06a.83.83 0 0 0-1.27.71Z" fill="currentColor"/></svg>
+        <svg class="icon-pause" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M7.92 4.17H6.67a.83.83 0 0 0-.84.83v10c0 .46.38.83.84.83h1.25c.46 0 .83-.37.83-.83V5a.83.83 0 0 0-.83-.83ZM13.33 4.17h-1.25a.83.83 0 0 0-.83.83v10c0 .46.37.83.83.83h1.25c.46 0 .84-.37.84-.83V5a.83.83 0 0 0-.84-.83Z" fill="currentColor"/></svg>
+      </button>
+      <span class="dock-label" id="speed-label">Turns/s</span>
+      <div class="dock-speeds" role="group" aria-labelledby="speed-label"></div>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <button class="dock-settings" type="button" aria-haspopup="dialog" aria-label="Scenario settings" disabled>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.67h5.33M11.33 4.67H14M2 11.33h2.67M8.67 11.33H14M9.33 2.67a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM6.67 9.33a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Settings</span>
+      </button>
+      <button class="dock-reset" type="button" aria-label="Reset the dashboard" title="Reset the dashboard" disabled>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.33 8.33a6.67 6.67 0 1 1 .84 7.5M8.33 8.33h-5v-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="dock-message" role="status" hidden></p>
+    </section>
+
+    <dialog class="drawer" id="scenario-drawer" aria-labelledby="drawer-title">
+      <form class="drawer-form" novalidate>
+        <header class="drawer-head">
+          <div>
+            <h2 id="drawer-title">Scenario settings</h2>
+            <p class="drawer-status">They apply to the next run.</p>
+          </div>
+          <button class="drawer-close" type="button" aria-label="Close the settings">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="drawer-body">
+          <fieldset class="presets">
+            <legend>Start from a preset</legend>
+            <div class="preset-list"></div>
+          </fieldset>
+          <section class="balance-card" aria-labelledby="balance-title">
+            <h3 id="balance-title">Supply and demand, year 1</h3>
+            <div class="balance"></div>
+          </section>
+          <div class="drawer-fields"></div>
+        </div>
+        <div class="drawer-notice" hidden>
+          <p role="status"></p>
+          <button class="drawer-undo" type="button" hidden>Undo</button>
+        </div>
+        <input class="import-file" type="file" accept=".json,application/json" hidden>
+        <footer class="drawer-foot">
+          <button class="drawer-button" type="button" data-action="import">Import</button>
+          <button class="drawer-button" type="button" data-action="export">Export</button>
+          <button class="drawer-button" type="button" data-action="restore" disabled>Restore</button>
+          <button class="drawer-button primary" type="submit">Apply</button>
+        </footer>
+      </form>
+    </dialog>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

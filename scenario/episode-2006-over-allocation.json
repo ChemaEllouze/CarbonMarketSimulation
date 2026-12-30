@@ -1,0 +1,164 @@
+{
+  "name": "episode-2006-over-allocation",
+  "title": "2005-2007 · over-allocation",
+  "description": "Phase 1: too many free allowances and no banking, so the price falls to zero.",
+  "seed": 1,
+  "nbYears": 3,
+  "turnsPerYear": 50,
+  "initialPrice": 8.4,
+  "penaltyPerTon": 40,
+  "industrials": [
+    {
+      "count": 2,
+      "sector": "cement",
+      "production": 1500,
+      "benchmark": 0.735,
+      "intensity": 0.85,
+      "abatementCost": 26,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1,
+      "minUrgency": 0.03,
+      "maxUrgency": 0.06,
+      "sellShare": 1,
+      "initialCash": 150000,
+      "initialAllowances": 112,
+      "costGrowth": 0.15,
+      "minIntensity": 0.425
+    },
+    {
+      "count": 2,
+      "sector": "steel",
+      "production": 2000,
+      "benchmark": 0.788,
+      "intensity": 0.9,
+      "abatementCost": 37,
+      "reductionPerInvestment": 0.04,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1,
+      "minUrgency": 0.03,
+      "maxUrgency": 0.06,
+      "sellShare": 1,
+      "initialCash": 200000,
+      "initialAllowances": 112,
+      "costGrowth": 0.15,
+      "minIntensity": 0.45
+    },
+    {
+      "count": 1,
+      "sector": "electric-steel",
+      "production": 1500,
+      "benchmark": 0.263,
+      "intensity": 0.3,
+      "abatementCost": 12,
+      "reductionPerInvestment": 0.06,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1,
+      "minUrgency": 0.03,
+      "maxUrgency": 0.06,
+      "sellShare": 1,
+      "initialCash": 80000,
+      "initialAllowances": 112,
+      "costGrowth": 0.15,
+      "minIntensity": 0.15
+    },
+    {
+      "count": 1,
+      "sector": "glass",
+      "production": 800,
+      "benchmark": 0.525,
+      "intensity": 0.6,
+      "abatementCost": 18,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1,
+      "minUrgency": 0.03,
+      "maxUrgency": 0.06,
+      "sellShare": 1,
+      "initialCash": 60000,
+      "initialAllowances": 112,
+      "costGrowth": 0.15,
+      "minIntensity": 0.3
+    },
+    {
+      "count": 1,
+      "sector": "refinery",
+      "production": 2500,
+      "benchmark": 0.63,
+      "intensity": 0.7,
+      "abatementCost": 47,
+      "reductionPerInvestment": 0.03,
+      "investmentDelay": 50,
+      "minBuyShare": 0.1,
+      "maxBuyShare": 1,
+      "minUrgency": 0.03,
+      "maxUrgency": 0.06,
+      "sellShare": 1,
+      "initialCash": 250000,
+      "initialAllowances": 112,
+      "costGrowth": 0.15,
+      "minIntensity": 0.35
+    }
+  ],
+  "nbRandomTraders": 8,
+  "nbTrendFollowers": 7,
+  "nbMarketMakers": 2,
+  "randomTrader": {
+    "maxPriceDeviation": 0.01,
+    "maxQuantity": 8,
+    "initialCash": 20000,
+    "initialAllowances": 60
+  },
+  "trendFollower": {
+    "window": 3,
+    "priceOffset": 0.04,
+    "quantity": 5,
+    "initialCash": 1000,
+    "initialAllowances": 60
+  },
+  "marketMaker": {
+    "baseSpread": 0.02,
+    "targetStock": 50,
+    "quantity": 5,
+    "initialCash": 200000,
+    "initialAllowances": 50
+  },
+  "cap": {
+    "trajectory": "stable",
+    "initialCap": 8024,
+    "reductionRate": 0.022,
+    "freeAllocationShare": 0.95
+  },
+  "auctions": {
+    "mode": "realData",
+    "interval": 5,
+    "realVolumes": {
+      "1": 2000,
+      "2": 2000,
+      "3": 2000
+    }
+  },
+  "msr": {
+    "upperThreshold": 1000000,
+    "lowerThreshold": 0,
+    "withdrawalRate": 0.24,
+    "reinjectionAmount": 0,
+    "initialReserve": 0
+  },
+  "shock": {
+    "start": 65,
+    "end": 150,
+    "magnitude": 0.334
+  },
+  "testedRules": {
+    "feeRate": 0
+  },
+  "realData": {
+    "priceFile": "data/eua_prices.csv",
+    "startDate": "2005-01-03"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "name": "episode-2018-msr-control",
+  "seed": 1,
+  "nbYears": 3,
+  "turnsPerYear": 50,
+  "initialPrice": 5.2,
+  "penaltyPerTon": 100,
+  "industrials": [
+    {
+      "count": 2,
+      "sector": "cement",
+      "production": 1500,
+      "benchmark": 0.7,
+      "intensity": 0.85,
+      "abatementCost": 139,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.9,
+      "maxBuyShare": 1,
+      "minUrgency": 0.035,
+      "maxUrgency": 0.07,
+      "sellShare": 0.2281,
+      "initialCash": 150000,
+      "initialAllowances": 502,
+      "costGrowth": 0.15,
+      "minIntensity": 0.425
+    },
+    {
+      "count": 2,
+      "sector": "steel",
+      "production": 2000,
+      "benchmark": 0.75,
+      "intensity": 0.9,
+      "abatementCost": 178,
+      "reductionPerInvestment": 0.04,
+      "investmentDelay": 50,
+      "minBuyShare": 0.9,
+      "maxBuyShare": 1,
+      "minUrgency": 0.035,
+      "maxUrgency": 0.07,
+      "sellShare": 0.2281,
+      "initialCash": 200000,
+      "initialAllowances": 502,
+      "costGrowth": 0.15,
+      "minIntensity": 0.45
+    },
+    {
+      "count": 1,
+      "sector": "electric-steel",
+      "production": 1500,
+      "benchmark": 0.25,
+      "intensity": 0.3,
+      "abatementCost": 101,
+      "reductionPerInvestment": 0.06,
+      "investmentDelay": 50,
+      "minBuyShare": 0.9,
+      "maxBuyShare": 1,
+      "minUrgency": 0.035,
+      "maxUrgency": 0.07,
+      "sellShare": 0.2281,
+      "initialCash": 80000,
+      "initialAllowances": 502,
+      "costGrowth": 0.15,
+      "minIntensity": 0.15
+    },
+    {
+      "count": 1,
+      "sector": "glass",
+      "production": 800,
+      "benchmark": 0.5,
+      "intensity": 0.6,
+      "abatementCost": 114,
+      "reductionPerInvestment": 0.05,
+      "investmentDelay": 50,
+      "minBuyShare": 0.9,
+      "maxBuyShare": 1,
+      "minUrgency": 0.035,
+      "maxUrgency": 0.07,
+      "sellShare": 0.2281,
+      "initialCash": 60000,
+      "initialAllowances": 502,
+      "costGrowth": 0.15,
+      "minIntensity": 0.3
+    },
+    {
+      "count": 1,
+      "sector": "refinery",
+      "production": 2500,
+      "benchmark": 0.6,
+      "intensity": 0.7,
+      "abatementCost": 203,
+      "reductionPerInvestment": 0.03,
+      "investmentDelay": 50,
+      "minBuyShare": 0.9,
+      "maxBuyShare": 1,
+      "minUrgency": 0.035,
+      "maxUrgency": 0.07,
+      "sellShare": 0.2281,
+      "initialCash": 250000,
+      "initialAllowances": 502,
+      "costGrowth": 0.15,
+      "minIntensity": 0.35
+    }
+  ],
+  "nbRandomTraders": 5,
+  "nbTrendFollowers": 0,
+  "nbMarketMakers": 2,
+  "randomTrader": {
+    "maxPriceDeviation": 0.018,
+    "maxQuantity": 9,
+    "initialCash": 20000,
+    "initialAllowances": 60
+  },
+  "trendFollower": {
+    "window": 5,
+    "priceOffset": 0.01,
+    "quantity": 5,
+    "initialCash": 30000,
+    "initialAllowances": 40
+  },
+  "marketMaker": {
+    "baseSpread": 0.02,
+    "targetStock": 7000,
+    "quantity": 20,
+    "initialCash": 200000,
+    "initialAllowances": 2000
+  },
+  "cap": {
+    "trajectory": "linear",
+    "initialCap": 11698,
+    "reductionRate": 0.011,
+    "freeAllocationShare": 0.43
+  },
+  "auctions": {
+    "mode": "computed",
+    "interval": 25
+  },
+  "msr": {
+    "upperThreshold": 1000000,
+    "lowerThreshold": 0,
+    "withdrawalRate": 0.2029,
+    "reinjectionAmount": 200,
+    "initialReserve": 0
+  },
+  "shock": {
+    "start": 0,
+    "end": 0,
+    "magnitude": 0
+  },
+  "testedRules": {
+    "feeRate": 0
+  },
+  "realData": {
+    "priceFile": "data/eua_prices.csv",
+    "startDate": "2017-01-02"
+  }
+}
